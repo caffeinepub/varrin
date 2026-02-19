@@ -1,0 +1,445 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "VARRIN Water Ecosystem Platform - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement mobile OTP authentication for retailers using phone number verification",
+      "acceptanceCriteria": [
+        "Retailer can enter mobile number and receive OTP",
+        "OTP verification creates or authenticates retailer session",
+        "Invalid OTP shows appropriate error message"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/RetailerLogin.tsx",
+          "operation": "create",
+          "description": "Create retailer login component with mobile number input, OTP request, OTP verification fields, and error handling. Use the authorization component for authentication. Verify the component's usage instructions before implementing. Apply yellow and deep blue branding with white background."
+        },
+        {
+          "path": "frontend/src/hooks/useRetailerAuth.ts",
+          "operation": "create",
+          "description": "Create custom hook for retailer authentication flow using Internet Identity from the authorization component. Handle OTP request, verification, session management, and error states. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire RetailerLogin component into the app routing. Add route guard to ensure retailers must authenticate before accessing retailer-specific screens. Integrate with authorization component's authentication system."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement delivery partner authentication with mobile OTP",
+      "acceptanceCriteria": [
+        "Delivery partner can login using mobile number and OTP",
+        "Authenticated session persists across app usage"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/DeliveryPartnerLogin.tsx",
+          "operation": "create",
+          "description": "Create delivery partner login component with mobile OTP authentication flow. Use the authorization component for authentication. Verify the component's usage instructions before implementing. Style with VARRIN brand colors."
+        },
+        {
+          "path": "frontend/src/hooks/useDeliveryPartnerAuth.ts",
+          "operation": "create",
+          "description": "Create custom hook for delivery partner authentication and session persistence using Internet Identity from the authorization component. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire DeliveryPartnerLogin component into app routing. Add route guard for delivery partner-specific screens requiring authentication."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement admin authentication for web dashboard access",
+      "acceptanceCriteria": [
+        "Admin can login to web dashboard with credentials",
+        "Unauthorized access to admin routes is prevented"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/AdminLogin.tsx",
+          "operation": "create",
+          "description": "Create admin login component for web dashboard access. Use the authorization component for authentication and role verification. Verify the component's usage instructions before implementing. Apply professional business software styling."
+        },
+        {
+          "path": "frontend/src/hooks/useAdminAuth.ts",
+          "operation": "create",
+          "description": "Create custom hook for admin authentication with role-based access control using the authorization component. Call isCallerAdmin() from backend interface to verify admin status. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/AdminGuard.tsx",
+          "operation": "create",
+          "description": "Create admin route guard component that checks admin role using the authorization component before rendering admin dashboard routes. Show AccessDeniedScreen for unauthorized access. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire AdminLogin and AdminGuard into routing. Wrap all admin dashboard routes with AdminGuard to prevent unauthorized access."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create retailer home screen with navigation options: Order Water, My Orders, Payments, Offers, and No Return Policy",
+      "acceptanceCriteria": [
+        "Home screen displays all five navigation options",
+        "Each option navigates to corresponding screen",
+        "Design follows yellow and deep blue brand colors with white background"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/retailer/RetailerHome.tsx",
+          "operation": "create",
+          "description": "Create retailer home screen component displaying five navigation cards: Order Water, My Orders, Payments, Offers, and No Return Policy. Each card navigates to corresponding route. Use yellow and deep blue brand colors on white background with clean modern FMCG design. Include VARRIN logo from frontend/public/assets/generated/varrin-logo.dim_512x512.png."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire RetailerHome component into routing as the main retailer landing page after authentication. Add routes for Order Water, My Orders, Payments, Offers, and No Return Policy screens."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create product catalog with four water products: 1L Bottle, 500ml Bottle, 250ml Bottle, and 20L Can, each displaying price, quantity selector, and add to cart functionality",
+      "acceptanceCriteria": [
+        "All four product types are displayed with realistic product images",
+        "Each product shows current price from backend",
+        "Quantity can be increased/decreased with selector",
+        "Add to cart adds selected quantity to shopping cart",
+        "Cart icon shows total item count"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/retailer/ProductCatalog.tsx",
+          "operation": "create",
+          "description": "Create product catalog component displaying four water products with realistic images: frontend/public/assets/generated/product-1l-bottle.dim_800x800.png, frontend/public/assets/generated/product-500ml-bottle.dim_800x800.png, frontend/public/assets/generated/product-250ml-bottle.dim_800x800.png, and frontend/public/assets/generated/product-20l-can.dim_800x800.png. Each product shows price from getProducts() backend call, quantity selector, and add to cart button. Display cart icon with total item count in header. Apply yellow and deep blue brand styling."
+        },
+        {
+          "path": "frontend/src/hooks/useProducts.ts",
+          "operation": "create",
+          "description": "Create custom hook to fetch products using getProducts() from backend interface. Use React Query for caching and state management."
+        },
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Create custom hook for shopping cart state management with add, remove, update quantity, clear cart, and calculate total functionality. Persist cart in session storage."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ProductCatalog component into routing under Order Water navigation from retailer home."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement checkout screen with order summary, total amount calculation, delivery time estimation, and payment options (Cash on Delivery, UPI, Internet Banking, Credit if approved)",
+      "acceptanceCriteria": [
+        "Order summary lists all cart items with quantities and prices",
+        "Total amount is calculated accurately",
+        "Estimated delivery time is displayed",
+        "All four payment methods are shown as selectable options",
+        "Credit option is only available if retailer has approved credit limit"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/retailer/Checkout.tsx",
+          "operation": "create",
+          "description": "Create checkout component with order summary table listing cart items with quantities and prices, total amount calculation, estimated delivery time display, and payment method selection (Cash on Delivery, UPI, Internet Banking, Credit). Conditionally show Credit option based on retailer credit limit from user profile. Use professional FMCG checkout styling with yellow and deep blue accents."
+        },
+        {
+          "path": "frontend/src/hooks/useCheckout.ts",
+          "operation": "create",
+          "description": "Create custom hook for checkout flow including cart total calculation, payment method selection, credit limit validation, and order submission using createOrder() from backend interface."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire Checkout component into routing as the checkout flow destination from product catalog cart."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add mandatory checkbox with text 'I accept No Return & No Refund once delivered' that must be checked before order confirmation",
+      "acceptanceCriteria": [
+        "Checkbox appears on checkout screen",
+        "Order confirmation button is disabled until checkbox is checked",
+        "Checkbox state is validated before order submission"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/retailer/Checkout.tsx",
+          "operation": "modify",
+          "description": "Add mandatory checkbox with text 'I accept No Return & No Refund once delivered' to checkout screen. Disable order confirmation button until checkbox is checked. Validate checkbox state before allowing order submission."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement order tracking system with four statuses: Processing, Out for Delivery, Delivered, and Cancelled, displayed with color-coded progress bar",
+      "acceptanceCriteria": [
+        "Each order displays current status",
+        "Progress bar visually represents order journey",
+        "Each status has distinct color coding",
+        "Status updates are reflected in real-time or on refresh"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/retailer/MyOrders.tsx",
+          "operation": "create",
+          "description": "Create My Orders screen displaying retailer orders from getRetailerOrders() backend call. Each order shows color-coded status progress bar with four stages: Processing (yellow), Out for Delivery (blue), Delivered (green), and Cancelled (red). Include order details, products, and total amount. Apply professional FMCG styling."
+        },
+        {
+          "path": "frontend/src/components/shared/OrderStatusBar.tsx",
+          "operation": "create",
+          "description": "Create reusable order status progress bar component visualizing order journey through Processing, Out for Delivery, Delivered, and Cancelled states with distinct color coding for each status."
+        },
+        {
+          "path": "frontend/src/hooks/useOrders.ts",
+          "operation": "create",
+          "description": "Create custom hook to fetch and manage orders using getRetailerOrders() from backend interface. Use React Query with polling for real-time updates."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire MyOrders component into routing under My Orders navigation from retailer home."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Create delivery partner registration form capturing name, mobile OTP verification, vehicle type (Bike, Scooty, Auto, Tempo, Pickup), vehicle number, license upload capability, and bank/UPI details for payout",
+      "acceptanceCriteria": [
+        "Registration form collects all required fields",
+        "Vehicle type is selectable from five options",
+        "License can be uploaded as image file",
+        "Mobile number is verified with OTP",
+        "Bank/UPI details are securely stored"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/delivery/DeliveryPartnerRegistration.tsx",
+          "operation": "create",
+          "description": "Create delivery partner registration form with fields: name, mobile OTP verification, vehicle type dropdown (Bike, Scooty, Auto, Tempo, Pickup), vehicle number, license image upload using blob-storage component, and bank/UPI details input. Use the blob-storage component to handle license upload as ExternalBlob. Verify the component's usage instructions before implementing. Submit using registerDeliveryPartner() from backend interface. Apply VARRIN brand styling."
+        },
+        {
+          "path": "frontend/src/hooks/useDeliveryPartnerRegistration.ts",
+          "operation": "create",
+          "description": "Create custom hook for delivery partner registration flow including form validation, license upload handling with the blob-storage component, and backend submission. Use ExternalBlob.fromBytes() for license file upload. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire DeliveryPartnerRegistration component into routing as the initial registration flow for new delivery partners before main app access."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Create delivery partner app screen showing nearby orders with distance, crate count, earnings per order, and accept/reject functionality",
+      "acceptanceCriteria": [
+        "Available orders are displayed in list format",
+        "Each order shows delivery distance, crate count, and earning amount",
+        "Partner can accept or reject individual orders",
+        "Accepted order moves to active deliveries"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/delivery/AvailableOrders.tsx",
+          "operation": "create",
+          "description": "Create available orders screen for delivery partners displaying order cards from getAvailableOrders() backend call. Each card shows delivery distance, crate count, earnings amount, and accept/reject buttons. Use acceptOrder() from backend interface when partner accepts. Include delivery partner illustration from frontend/public/assets/generated/delivery-bike.dim_600x400.png. Apply professional logistics styling with VARRIN colors."
+        },
+        {
+          "path": "frontend/src/hooks/useAvailableOrders.ts",
+          "operation": "create",
+          "description": "Create custom hook to fetch available orders using getAvailableOrders() from backend interface and handle order acceptance with acceptOrder() call. Use React Query with polling for real-time updates."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire AvailableOrders component into routing as the main screen for delivery partners after authentication."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Implement live GPS routing for delivery partners and delivery confirmation with photo upload capability",
+      "acceptanceCriteria": [
+        "GPS route is displayed from current location to delivery address",
+        "Partner can capture and upload delivery confirmation photo",
+        "Photo upload triggers delivery completion"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/delivery/DeliveryRouting.tsx",
+          "operation": "create",
+          "description": "Create delivery routing component displaying GPS map with route from current location to delivery address. Include delivery confirmation section with photo capture/upload using device camera and the blob-storage component. Use ExternalBlob.fromBytes() for photo upload. Verify the component's usage instructions before implementing. Submit delivery confirmation with updateOrderStatus() backend call. Apply professional logistics app styling."
+        },
+        {
+          "path": "frontend/src/hooks/useDeliveryCompletion.ts",
+          "operation": "create",
+          "description": "Create custom hook for delivery completion flow including photo capture handling with the blob-storage component, delivery status update using updateOrderStatus() from backend interface, and navigation to earnings screen. Use ExternalBlob with upload progress tracking. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire DeliveryRouting component into routing as the active delivery screen when partner has accepted an order."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Create delivery partner earnings screen displaying today's income, weekly payout summary, and completed deliveries count",
+      "acceptanceCriteria": [
+        "Current day earnings are displayed",
+        "Weekly payout total is calculated and shown",
+        "Number of completed deliveries is tracked and displayed",
+        "Earnings update after each delivery completion"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/delivery/DeliveryEarnings.tsx",
+          "operation": "create",
+          "description": "Create delivery partner earnings screen displaying today's income, weekly payout summary, and completed deliveries count. Fetch delivery partner orders from getDeliveryPartnerOrders() backend call and calculate earnings from completed deliveries. Show earnings cards with yellow and deep blue styling."
+        },
+        {
+          "path": "frontend/src/hooks/useDeliveryEarnings.ts",
+          "operation": "create",
+          "description": "Create custom hook to fetch delivery partner orders using getDeliveryPartnerOrders() from backend interface and calculate earnings metrics (today's income, weekly payout, completed count). Use React Query for caching."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire DeliveryEarnings component into routing as earnings section accessible from delivery partner navigation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Build inventory and production module allowing admin to enter daily water production, bottle stock, and can stock, with automatic inventory updates on orders and low stock alerts",
+      "acceptanceCriteria": [
+        "Admin can input daily production quantities",
+        "Stock levels for bottles and cans are maintained separately",
+        "Each order automatically reduces inventory",
+        "Low stock alert appears when inventory falls below threshold",
+        "Current inventory is visible in admin dashboard"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/InventoryManagement.tsx",
+          "operation": "create",
+          "description": "Create admin inventory management screen with input form for daily production (bottles and cans) using addDailyProduction() from backend interface. Display current inventory levels from getInventory() backend call with separate bottle stock and can stock. Show low stock alerts when inventory falls below threshold (e.g., < 100 units). Include warehouse inventory image from frontend/public/assets/generated/warehouse-inventory.dim_1200x600.png. Apply professional business software styling."
+        },
+        {
+          "path": "frontend/src/hooks/useInventory.ts",
+          "operation": "create",
+          "description": "Create custom hook to fetch inventory using getInventory() from backend interface and handle production updates with addDailyProduction() call. Calculate low stock alerts and use React Query for real-time data."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire InventoryManagement component into admin dashboard routing under AdminGuard protection."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Implement payment and ledger module showing retailer-wise ledger with total sales, paid amount, pending amount, overdue alerts, and revenue charts",
+      "acceptanceCriteria": [
+        "Each retailer has individual ledger entry",
+        "Total sales amount is calculated per retailer",
+        "Paid and pending amounts are tracked separately",
+        "Overdue accounts trigger alert notifications",
+        "Revenue is visualized in chart format"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/PaymentLedger.tsx",
+          "operation": "create",
+          "description": "Create admin payment and ledger screen displaying retailer-wise ledger table with columns: retailer name, total sales, paid amount, pending amount, and overdue status. Calculate metrics from order data fetched via getAdminDashboard() backend call. Show overdue alerts for retailers with pending payments. Include revenue visualization chart using a charting library. Apply professional business software styling with yellow and deep blue accents."
+        },
+        {
+          "path": "frontend/src/hooks/usePaymentLedger.ts",
+          "operation": "create",
+          "description": "Create custom hook to fetch order and payment data from getAdminDashboard() backend call and calculate retailer-wise ledger metrics (total sales, paid, pending, overdue). Use React Query for data management."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire PaymentLedger component into admin dashboard routing under AdminGuard protection as payments section."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Create admin web dashboard displaying today's orders, delivered percentage, cancelled percentage, monthly revenue, pending payments, inventory health, top retailers, and sales graphs",
+      "acceptanceCriteria": [
+        "Dashboard shows current day order count",
+        "Delivery and cancellation rates are displayed as percentages",
+        "Monthly revenue total is calculated and shown",
+        "Pending payment amount is highlighted",
+        "Inventory status shows stock levels",
+        "Top retailers are ranked by order volume or revenue",
+        "Sales data is visualized in graph format"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/AdminDashboard.tsx",
+          "operation": "create",
+          "description": "Create admin dashboard home screen displaying key metrics from getAdminDashboard() backend call: today's orders count, delivered percentage, cancelled percentage, monthly revenue, pending payments, inventory health (bottle and can stock), top retailers/products list, and sales graphs using charting library. Include VARRIN logo from frontend/public/assets/generated/varrin-logo.dim_512x512.png. Apply professional business dashboard styling with yellow and deep blue brand colors on white background with clean card-based layout."
+        },
+        {
+          "path": "frontend/src/hooks/useAdminDashboard.ts",
+          "operation": "create",
+          "description": "Create custom hook to fetch comprehensive admin dashboard data using getAdminDashboard() from backend interface. Calculate derived metrics (percentages, totals) and format data for visualization. Use React Query with polling for real-time updates."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire AdminDashboard component into routing as the main admin landing page after admin authentication, protected by AdminGuard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Apply professional FMCG startup design theme with yellow and deep blue brand colors, white background, clean modern UI, and realistic product images throughout the application",
+      "acceptanceCriteria": [
+        "Primary brand colors (yellow and deep blue) are used consistently",
+        "Background is white with clean spacing",
+        "UI follows modern professional design patterns",
+        "Product images are realistic, not cartoons or illustrations",
+        "Design resembles wholesale distribution and logistics platforms"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define global CSS custom properties for VARRIN brand colors: primary yellow (#FFC107 or similar), deep blue (#1E3A8A or similar), white background (#FFFFFF), and professional FMCG color palette. Set global typography, spacing, and modern design tokens for clean professional appearance."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Configure Tailwind theme with VARRIN brand colors as primary and secondary colors. Define yellow as primary, deep blue as secondary, white as background. Add custom spacing, typography, and component styles matching professional wholesale distribution and logistics platform design patterns."
+        },
+        {
+          "path": "frontend/src/components/shared/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout component with VARRIN branding including header with logo from frontend/public/assets/generated/varrin-logo.dim_512x512.png, navigation, and footer. Apply white background with yellow and deep blue accent elements. Use clean modern spacing and professional business software aesthetics."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with Layout component to ensure consistent VARRIN branding and professional FMCG design theme throughout the application."
+        }
+      ]
+    }
+  ]
+}

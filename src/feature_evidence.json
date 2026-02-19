@@ -1,0 +1,342 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-mobile-otp-authentication-for-retailers-using-phone-number-verification",
+      "featureTitle": "Implement mobile OTP authentication for retailers using phone number verification",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-delivery-partner-authentication-with-mobile-otp",
+      "featureTitle": "Implement delivery partner authentication with mobile OTP",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-admin-authentication-for-web-dashboard-access",
+      "featureTitle": "Implement admin authentication for web dashboard access",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/AdminGuard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-retailer-home-screen-with-navigation-options-order-water-my-orders-payments-offers-and-no-return-policy",
+      "featureTitle": "Create retailer home screen with navigation options: Order Water, My Orders, Payments, Offers, and No Return Policy",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/retailer/RetailerHome.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-product-catalog-with-four-water-products-1l-bottle-500ml-bottle-250ml-bottle-and-20l-can-each-displaying-price-quantity-selector-and-add-to-cart-functionality",
+      "featureTitle": "Create product catalog with four water products: 1L Bottle, 500ml Bottle, 250ml Bottle, and 20L Can, each displaying price, quantity selector, and add to cart functionality",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/retailer/ProductCatalog.tsx",
+        "frontend/src/hooks/useCart.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-checkout-screen-with-order-summary-total-amount-calculation-delivery-time-estimation-and-payment-options-cash-on-delivery-upi-internet-banking-credit-if-approved",
+      "featureTitle": "Implement checkout screen with order summary, total amount calculation, delivery time estimation, and payment options (Cash on Delivery, UPI, Internet Banking, Credit if approved)",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/retailer/Checkout.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-mandatory-checkbox-with-text-i-accept-no-return-no-refund-once-delivered-that-must-be-checked-before-order-confirmation",
+      "featureTitle": "Add mandatory checkbox with text 'I accept No Return & No Refund once delivered' that must be checked before order confirmation",
+      "files": [
+        "frontend/src/components/retailer/Checkout.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-order-tracking-system-with-four-statuses-processing-out-for-delivery-delivered-and-cancelled-displayed-with-color-coded-progress-bar",
+      "featureTitle": "Implement order tracking system with four statuses: Processing, Out for Delivery, Delivered, and Cancelled, displayed with color-coded progress bar",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/retailer/MyOrders.tsx",
+        "frontend/src/components/shared/OrderStatusBar.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-delivery-partner-registration-form-capturing-name-mobile-otp-verification-vehicle-type-bike-scooty-auto-tempo-pickup-vehicle-number-license-upload-capability-and-bank-upi-details-for-payout",
+      "featureTitle": "Create delivery partner registration form capturing name, mobile OTP verification, vehicle type (Bike, Scooty, Auto, Tempo, Pickup), vehicle number, license upload capability, and bank/UPI details for payout",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/delivery/DeliveryPartnerRegistration.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-delivery-partner-app-screen-showing-nearby-orders-with-distance-crate-count-earnings-per-order-and-accept-reject-functionality",
+      "featureTitle": "Create delivery partner app screen showing nearby orders with distance, crate count, earnings per order, and accept/reject functionality",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/delivery/AvailableOrders.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-live-gps-routing-for-delivery-partners-and-delivery-confirmation-with-photo-upload-capability",
+      "featureTitle": "Implement live GPS routing for delivery partners and delivery confirmation with photo upload capability",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/delivery/DeliveryRouting.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-delivery-partner-earnings-screen-displaying-today-s-income-weekly-payout-summary-and-completed-deliveries-count",
+      "featureTitle": "Create delivery partner earnings screen displaying today's income, weekly payout summary, and completed deliveries count",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/delivery/DeliveryEarnings.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-inventory-and-production-module-allowing-admin-to-enter-daily-water-production-bottle-stock-and-can-stock-with-automatic-inventory-updates-on-orders-and-low-stock-alerts",
+      "featureTitle": "Build inventory and production module allowing admin to enter daily water production, bottle stock, and can stock, with automatic inventory updates on orders and low stock alerts",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/admin/InventoryManagement.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-payment-and-ledger-module-showing-retailer-wise-ledger-with-total-sales-paid-amount-pending-amount-overdue-alerts-and-revenue-charts",
+      "featureTitle": "Implement payment and ledger module showing retailer-wise ledger with total sales, paid amount, pending amount, overdue alerts, and revenue charts",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/admin/PaymentLedger.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-admin-web-dashboard-displaying-today-s-orders-delivered-percentage-cancelled-percentage-monthly-revenue-pending-payments-inventory-health-top-retailers-and-sales-graphs",
+      "featureTitle": "Create admin web dashboard displaying today's orders, delivered percentage, cancelled percentage, monthly revenue, pending payments, inventory health, top retailers, and sales graphs",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/admin/AdminDashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-professional-fmcg-startup-design-theme-with-yellow-and-deep-blue-brand-colors-white-background-clean-modern-ui-and-realistic-product-images-throughout-the-application",
+      "featureTitle": "Apply professional FMCG startup design theme with yellow and deep blue brand colors, white background, clean modern UI, and realistic product images throughout the application",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/shared/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

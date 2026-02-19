@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "VARRIN Water Ecosystem: A comprehensive packaged drinking water distribution platform with three components - Retailer mobile app for ordering water products, Delivery Partner app for logistics management, and Admin web dashboard for business operations. Features include OTP-based authentication, product catalog (1L/500ml/250ml bottles, 20L cans), multi-payment options (COD/UPI/Banking/Credit), order tracking, delivery partner management with vehicle-based capacity logic, inventory & production management, payment ledger system, and no-return policy enforcement. Brand colors: yellow and deep blue with professional FMCG startup design.",
+  "architectural_notes": [
+    "Three-component architecture: Retailer mobile app, Delivery Partner mobile app, Admin web dashboard",
+    "OTP-based authentication system for all user roles",
+    "Real-time inventory management with automatic stock deduction on orders",
+    "Multi-payment gateway integration (COD, UPI, Internet Banking, Credit)",
+    "GPS-based delivery tracking and routing for delivery partners",
+    "Vehicle capacity logic for delivery assignment optimization",
+    "Ledger and credit management system with auto-blocking for overdue accounts",
+    "Photo verification for delivery confirmation",
+    "No-return policy enforcement at checkout level",
+    "Dashboard analytics with revenue charts and performance metrics"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Realistic 1L water bottle product image with VARRIN branding, professional studio lighting (product-1l-bottle.dim_800x800.png)\n- Realistic 500ml water bottle product image with VARRIN branding, professional studio lighting (product-500ml-bottle.dim_800x800.png)\n- Realistic 250ml water bottle product image with VARRIN branding, professional studio lighting (product-250ml-bottle.dim_800x800.png)\n- Realistic 20L water can product image with VARRIN branding, professional studio lighting (product-20l-can.dim_800x800.png)\n- VARRIN logo with yellow and deep blue colors, professional brand identity (varrin-logo.dim_512x512.png)\n- Professional delivery partner with bike illustration, modern FMCG logistics style (delivery-bike.dim_600x400.png)\n- Professional warehouse inventory scene with water bottles and cans, realistic photography style (warehouse-inventory.dim_1200x600.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-mobile-otp-authentication-for-retailers-using-phone-number-verification",
+      "title": "Implement mobile OTP authentication for retailers using phone number verification",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-delivery-partner-authentication-with-mobile-otp",
+      "title": "Implement delivery partner authentication with mobile OTP",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-admin-authentication-for-web-dashboard-access",
+      "title": "Implement admin authentication for web dashboard access",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-retailer-home-screen-with-navigation-options-order-water-my-orders-payments-offers-and-no-return-policy",
+      "title": "Create retailer home screen with navigation options: Order Water, My Orders, Payments, Offers, and No Return Policy",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-product-catalog-with-four-water-products-1l-bottle-500ml-bottle-250ml-bottle-and-20l-can-each-displaying-price-quantity-selector-and-add-to-cart-functionality",
+      "title": "Create product catalog with four water products: 1L Bottle, 500ml Bottle, 250ml Bottle, and 20L Can, each displaying price, quantity selector, and add to cart functionality",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-checkout-screen-with-order-summary-total-amount-calculation-delivery-time-estimation-and-payment-options-cash-on-delivery-upi-internet-banking-credit-if-approved",
+      "title": "Implement checkout screen with order summary, total amount calculation, delivery time estimation, and payment options (Cash on Delivery, UPI, Internet Banking, Credit if approved)",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-mandatory-checkbox-with-text-i-accept-no-return-no-refund-once-delivered-that-must-be-checked-before-order-confirmation",
+      "title": "Add mandatory checkbox with text 'I accept No Return & No Refund once delivered' that must be checked before order confirmation",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-order-tracking-system-with-four-statuses-processing-out-for-delivery-delivered-and-cancelled-displayed-with-color-coded-progress-bar",
+      "title": "Implement order tracking system with four statuses: Processing, Out for Delivery, Delivered, and Cancelled, displayed with color-coded progress bar",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-delivery-partner-registration-form-capturing-name-mobile-otp-verification-vehicle-type-bike-scooty-auto-tempo-pickup-vehicle-number-license-upload-capability-and-bank-upi-details-for-payout",
+      "title": "Create delivery partner registration form capturing name, mobile OTP verification, vehicle type (Bike, Scooty, Auto, Tempo, Pickup), vehicle number, license upload capability, and bank/UPI details for payout",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-delivery-partner-app-screen-showing-nearby-orders-with-distance-crate-count-earnings-per-order-and-accept-reject-functionality",
+      "title": "Create delivery partner app screen showing nearby orders with distance, crate count, earnings per order, and accept/reject functionality",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-live-gps-routing-for-delivery-partners-and-delivery-confirmation-with-photo-upload-capability",
+      "title": "Implement live GPS routing for delivery partners and delivery confirmation with photo upload capability",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-delivery-partner-earnings-screen-displaying-today-s-income-weekly-payout-summary-and-completed-deliveries-count",
+      "title": "Create delivery partner earnings screen displaying today's income, weekly payout summary, and completed deliveries count",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-inventory-and-production-module-allowing-admin-to-enter-daily-water-production-bottle-stock-and-can-stock-with-automatic-inventory-updates-on-orders-and-low-stock-alerts",
+      "title": "Build inventory and production module allowing admin to enter daily water production, bottle stock, and can stock, with automatic inventory updates on orders and low stock alerts",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-payment-and-ledger-module-showing-retailer-wise-ledger-with-total-sales-paid-amount-pending-amount-overdue-alerts-and-revenue-charts",
+      "title": "Implement payment and ledger module showing retailer-wise ledger with total sales, paid amount, pending amount, overdue alerts, and revenue charts",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-admin-web-dashboard-displaying-today-s-orders-delivered-percentage-cancelled-percentage-monthly-revenue-pending-payments-inventory-health-top-retailers-and-sales-graphs",
+      "title": "Create admin web dashboard displaying today's orders, delivered percentage, cancelled percentage, monthly revenue, pending payments, inventory health, top retailers, and sales graphs",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-professional-fmcg-startup-design-theme-with-yellow-and-deep-blue-brand-colors-white-background-clean-modern-ui-and-realistic-product-images-throughout-the-application",
+      "title": "Apply professional FMCG startup design theme with yellow and deep blue brand colors, white background, clean modern UI, and realistic product images throughout the application",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "User authentication system with mobile OTP for retailers, delivery partners, and admin web login",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Retailer mobile app with home screen navigation (Order Water, My Orders, Payments, Offers, No Return Policy)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Product catalog with 1L/500ml/250ml bottles and 20L cans, including price, quantity selector, and cart functionality",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Checkout system with order summary, delivery time, and payment options (COD, UPI, Internet Banking, Credit)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Mandatory no-return policy acceptance checkbox before order confirmation",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Order tracking with statuses (Processing, Out for Delivery, Delivered, Cancelled) and color-coded progress bar",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Delivery partner registration with vehicle details (Bike/Scooty/Auto/Tempo/Pickup), license upload, and bank/UPI info",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Vehicle-based capacity logic (Bike: 3-5 crates, Scooty: 4-6, Auto: 10-15, Tempo: 30-80 crates)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Delivery partner app with nearby orders, distance, crate count, earnings, accept/reject, live GPS routing, and photo confirmation",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Delivery partner earnings screen with daily income, weekly payout, and completed deliveries tracking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Inventory & production module with daily production entry, bottle/can stock management, auto-updates on orders, and low stock alerts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Payment & ledger module with retailer-wise ledger, sales tracking, paid/pending amounts, overdue alerts, and revenue charts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Admin web dashboard with orders overview, delivery/cancellation metrics, monthly revenue, pending payments, inventory health, top retailers, and sales graphs",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Business rules enforcement: no returns, mandatory payment confirmation, credit limits per retailer, auto-block overdue accounts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-24",
+      "summary": "Implement vehicle-based delivery capacity logic: Bike (3-5 crates), Scooty (4-6 crates), Auto (10-15 crates), Tempo (30-80 crates), and Pickup (30-80 crates)",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-31",
+      "summary": "Enforce business rules: no returns once delivered, mandatory payment confirmation, credit limit per retailer, and automatic blocking of overdue accounts",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "VARRIN",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

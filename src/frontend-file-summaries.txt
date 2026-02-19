@@ -1,0 +1,23 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, properly named component functions for all routes to comply with React hooks rules, role-based routing for retailers, delivery partners, and admins, authentication flow with profile setup including proper null/undefined checks, and route guards for protected areas.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including user profiles, products, orders, delivery partner management, inventory, and admin dashboard data with automatic cache invalidation.",
+  "frontend/src/hooks/useCart.ts": "Shopping cart state management hook with session storage persistence, add/remove/update operations, and total calculations for retailer ordering flow.",
+  "frontend/src/components/shared/Layout.tsx": "Main layout component with VARRIN branding header, user profile display, logout functionality, and footer with caffeine.ai attribution.",
+  "frontend/src/components/auth/RoleSelection.tsx": "Role selection screen for new users to choose between retailer, delivery partner, or admin roles with visual cards and icons.",
+  "frontend/src/components/auth/ProfileSetup.tsx": "Profile setup form for users to enter their name after role selection, completing the onboarding process.",
+  "frontend/src/components/auth/AdminGuard.tsx": "Route guard component that checks admin permissions and displays access denied screen for unauthorized users attempting to access admin routes.",
+  "frontend/src/components/retailer/RetailerHome.tsx": "Retailer dashboard home screen with navigation cards for Order Water, My Orders, Payments, Offers, and No Return Policy sections.",
+  "frontend/src/components/retailer/ProductCatalog.tsx": "Product catalog displaying four water products (1L, 500ml, 250ml bottles, 20L can) with realistic images, quantity selectors, add to cart functionality, and cart badge.",
+  "frontend/src/components/retailer/Checkout.tsx": "Checkout screen with order summary, payment method selection (COD, UPI, Banking, Credit), mandatory no-return policy checkbox, and order placement functionality.",
+  "frontend/src/components/retailer/MyOrders.tsx": "Order history and tracking screen for retailers showing all orders with status, timestamps, amounts, and color-coded progress bars.",
+  "frontend/src/components/shared/OrderStatusBar.tsx": "Reusable order status progress bar component visualizing order journey through Processing, Out for Delivery, Delivered, and Cancelled states with icons and colors.",
+  "frontend/src/components/delivery/DeliveryPartnerRegistration.tsx": "Delivery partner registration form collecting name, vehicle type, vehicle number, license, and bank/UPI details with vehicle capacity information.",
+  "frontend/src/components/delivery/AvailableOrders.tsx": "Available orders screen for delivery partners showing nearby orders with distance, crate count, earnings, and accept/reject buttons.",
+  "frontend/src/components/delivery/DeliveryRouting.tsx": "Active delivery screen with GPS route placeholder and delivery completion button for delivery partners to mark orders as delivered, using the correct OrderStatus enum from backend types.",
+  "frontend/src/components/delivery/DeliveryEarnings.tsx": "Earnings dashboard for delivery partners showing today's income, weekly payout, completed deliveries count, and recent delivery history.",
+  "frontend/src/components/admin/AdminDashboard.tsx": "Admin dashboard home screen displaying key metrics (today's orders, delivery/cancellation rates, revenue), inventory health, top products, and catalog initialization.",
+  "frontend/src/components/admin/InventoryManagement.tsx": "Inventory management screen for admins to view current stock levels, add daily production for bottles and cans, and monitor low stock alerts with warehouse imagery.",
+  "frontend/src/components/admin/PaymentLedger.tsx": "Payment and ledger screen showing retailer-wise sales tracking, total revenue, active retailers, and payment status in tabular format.",
+  "frontend/src/index.css": "Global styles with OKLCH color system defining VARRIN brand colors (yellow and deep blue), light/dark mode support, and custom utility classes for brand colors.",
+  "frontend/tailwind.config.js": "Tailwind configuration with VARRIN brand color tokens (varrin-yellow, varrin-blue) integrated into the theme for consistent professional FMCG design."
+}
